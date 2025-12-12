@@ -1,0 +1,352 @@
+{
+  "info": {
+    "name": "APEX WebSocket Service",
+    "description": "Colección completa para testing del microservicio WebSocket",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Root - Service Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/stats",
+              "host": ["{{base_url}}"],
+              "path": ["api", "stats"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Register User - Urgencias",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"register\",\n  \"room\": \"urgencias:recepcion\",\n  \"userName\": \"TV_URGENCIAS_1\",\n  \"sessionId\": \"session-urgencias-001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register User - Consultorio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"register\",\n  \"room\": \"consultorio:recepcion\",\n  \"userName\": \"TV_CONSULTORIO_1\",\n  \"sessionId\": \"session-consultorio-001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register User - Pediatría",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"register\",\n  \"room\": \"pediatria:recepcion\",\n  \"userName\": \"TV_PEDIATRIA_1\",\n  \"sessionId\": \"session-pediatria-001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unregister User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"unregister\",\n  \"room\": \"urgencias:recepcion\",\n  \"userName\": \"TV_URGENCIAS_1\",\n  \"sessionId\": \"session-urgencias-001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/unregister",
+              "host": ["{{base_url}}"],
+              "path": ["api", "unregister"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Emit Events",
+      "item": [
+        {
+          "name": "Emit to Room - Turno Nuevo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"emitToRoom\",\n  \"room\": \"urgencias:recepcion\",\n  \"event\": \"websocket:message\",\n  \"data\": {\n    \"ticket\": \"A001\",\n    \"paciente\": \"Juan Pérez\",\n    \"consultorio\": \"Consultorio 1\",\n    \"medico\": \"Dr. García\",\n    \"timestamp\": \"2024-12-12 14:30:00\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emit to Room - Refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"emitToRoom\",\n  \"room\": \"consultorio:recepcion\",\n  \"event\": \"websocket:refresh\",\n  \"data\": {\n    \"message\": \"Actualizar datos\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emit to User - Specific TV",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"emitToUser\",\n  \"userName\": \"TV_URGENCIAS_1\",\n  \"event\": \"websocket:message\",\n  \"data\": {\n    \"ticket\": \"B025\",\n    \"paciente\": \"María López\",\n    \"consultorio\": \"Consultorio 3\",\n    \"medico\": \"Dra. Martínez\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emit Multiple Turnos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"emitToRoom\",\n  \"room\": \"pediatria:recepcion\",\n  \"event\": \"websocket:message\",\n  \"data\": {\n    \"ticket\": \"P010\",\n    \"paciente\": \"Pedro Sánchez (Niño)\",\n    \"consultorio\": \"Pediatría 2\",\n    \"medico\": \"Dr. Ramírez\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emit Custom Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"emitToRoom\",\n  \"room\": \"urgencias:recepcion\",\n  \"event\": \"custom:emergency\",\n  \"data\": {\n    \"type\": \"URGENCIA\",\n    \"message\": \"Atención prioritaria\",\n    \"level\": \"high\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "Register - Missing Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"register\",\n  \"room\": \"urgencias:recepcion\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emit - Invalid Action",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"invalidAction\",\n  \"room\": \"urgencias:recepcion\",\n  \"event\": \"test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Emit - Missing Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"emitToRoom\",\n  \"room\": \"urgencias:recepcion\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/noexiste",
+              "host": ["{{base_url}}"],
+              "path": ["api", "noexiste"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
