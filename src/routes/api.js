@@ -132,7 +132,13 @@ router.post('/unregister', validate(unregisterSchema), (req, res) => {
 });
 
 // Emitir eventos
-router.post('/emit', validate(emitSchema), (req, res) => {
+router.post('/emit', (req, res, next) => {
+  const apiKey = process.env.API_KEY;
+  if (apiKey && req.headers['x-ws-api-key'] !== apiKey) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
+  }
+  next();
+}, validate(emitSchema), (req, res) => {
   try {
     const { action, room, userName, event, data } = req.body;
     
